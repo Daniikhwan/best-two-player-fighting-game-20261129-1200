@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ember Clash — Two-Player Fighting Game</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #12081f; }
+  body {
+    font-family: Arial, Helvetica, sans-serif;
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 12px;
+  }
+  #wrap {
+    width: min(1280px, 100%);
+    aspect-ratio: 16 / 9;
+    position: relative;
+    box-shadow: 0 0 60px rgba(255, 90, 31, 0.25), 0 0 0 1px rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    overflow: hidden;
+    background: #000;
+  }
+  canvas { display: block; width: 100%; height: 100%; }
+  #bar {
+    width: min(1280px, 100%);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 4px 0;
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.75);
+  }
+  #bar button {
+    font: bold 14px Arial, sans-serif;
+    color: #1a0a2e;
+    background: #ffd23f;
+    border: 0;
+    border-radius: 6px;
+    padding: 8px 16px;
+    cursor: pointer;
+  }
+  #bar button:hover { background: #ffe27a; }
+  #bar button.ghost {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+  }
+  #bar button.ghost:hover { border-color: #fff; }
+  #bar .spacer { flex: 1; }
+</style>
+</head>
+<body>
+  <div id="wrap">
+    <canvas id="game" width="1280" height="720"></canvas>
+  </div>
+  <div id="bar">
+    <button id="start-btn" type="button">▶ Start fight</button>
+    <span class="spacer"></span>
+    <span id="mute-label">Sound: ON (M)</span>
+    <span style="width: 12px"></span>
+    <button id="mute-btn" class="ghost" type="button">Mute</button>
+  </div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
